@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan Lin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #141415;
+      --border: #2a2a2d;
+      --text: #fafafa;
+      --text-muted: #888;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    header {
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 500px;
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .links a:hover {
+      color: var(--text);
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+
+    .project-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .project {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .project:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.1);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-icon {
+      font-size: 1.3rem;
+    }
+
+    .project-arrow {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .project:hover .project-arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    .project-description {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--accent);
+      border-radius: 6px;
+    }
+
+    .about {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .about a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color 0.2s;
+    }
+
+    .about a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    footer {
+      margin-top: 80px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 50px 20px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+
+      .links {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ryan Lin 🍁</h1>
+      <p class="tagline">Building tools at the intersection of AI, interfaces, and things that are fun to play with.</p>
+      <div class="links">
+        <a href="https://github.com/maxholloway" target="_blank">GitHub</a>
+        <a href="https://twitter.com/ryanlin_" target="_blank">Twitter</a>
+        <a href="mailto:ryan@ryanlin.com">Email</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <a href="https://artificialartifacts.xyz" class="project" target="_blank">
+          <div class="project-header">
+            <span class="project-title">
+              <span class="project-icon">⚛️</span>
+              Artificial Artifacts
+            </span>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-description">
+            Interactive toys for curious minds. Quark combiners, topology visualizations, and physics playgrounds.
+          </p>
+          <div class="project-tags">
+            <span class="tag">react</span>
+            <span class="tag">three.js</span>
+            <span class="tag">education</span>
+          </div>
+        </a>
+
+        <a href="https://invoice.ryanlin.com" class="project" target="_blank">
+          <div class="project-header">
+            <span class="project-title">
+              <span class="project-icon">📄</span>
+              Invoicing App
+            </span>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-description">
+            Simple, beautiful invoicing for freelancers and small teams. Generate PDFs, track payments, get paid faster.
+          </p>
+          <div class="project-tags">
+            <span class="tag">saas</span>
+            <span class="tag">payments</span>
+            <span class="tag">pdf</span>
+          </div>
+        </a>
+
+        <a href="https://navigatorlabs.dev" class="project" target="_blank">
+          <div class="project-header">
+            <span class="project-title">
+              <span class="project-icon">🧭</span>
+              Navigator Labs
+            </span>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-description">
+            Agentic browsing environments and AI research. Building tools for human-AI collaboration.
+          </p>
+          <div class="project-tags">
+            <span class="tag">ai</span>
+            <span class="tag">agents</span>
+            <span class="tag">research</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p class="about">
+        I'm a mathematician and software engineer interested in AI systems, consciousness, and building things that feel good to use. Previously infrastructure at Reddit. Currently exploring the space between research and product.
+        <br><br>
+        I also study Japanese.
+      </p>
+    </section>
+
+    <footer>
+      <p>Canada · 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
