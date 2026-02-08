@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0b;
+  --surface: #141415;
+  --border: #2a2a2d;
+  --text: #fafafa;
+  --text-muted: #888;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+}
+
+/* Homepage styles — scoped to prevent bleed into other pages */
+.homepage {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.homepage .container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.homepage header {
+  margin-bottom: 60px;
+}
+
+.homepage h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.homepage .tagline {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 500px;
+}
+
+.homepage .links {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.homepage .links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.homepage .links a:hover {
+  color: var(--text);
+}
+
+.homepage section {
+  margin-bottom: 50px;
+}
+
+.homepage h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.homepage .project-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.homepage .project {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.homepage .project:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.1);
+}
+
+.homepage .project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.homepage .project-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.homepage .project-icon {
+  font-size: 1.3rem;
+}
+
+.homepage .project-arrow {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.homepage .project:hover .project-arrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+.homepage .project-description {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.homepage .project-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.homepage .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent);
+  border-radius: 6px;
+}
+
+.homepage .about {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.homepage .about a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border);
+  transition: text-decoration-color 0.2s;
+}
+
+.homepage .about a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.homepage footer {
+  margin-top: 80px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .homepage .container {
+    padding: 50px 20px;
+  }
+
+  .homepage h1 {
+    font-size: 2rem;
+  }
+
+  .homepage .links {
+    gap: 15px;
+  }
+}
