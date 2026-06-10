@@ -112,6 +112,55 @@
     }
     .hero-meta a:hover { border-color: var(--primary); color: var(--primary); }
 
+    /* ---------- Credibility ---------- */
+    .credibility {
+      padding: 36px 0 42px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .cred-eyebrow {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .cred-statement {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 68ch;
+      margin-bottom: 30px;
+    }
+    .cred-statement strong { font-weight: 600; }
+    .cred-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+      gap: 22px 18px;
+    }
+    .cred-stat {
+      border-left: 3px solid var(--accent, var(--primary));
+      padding: 2px 0 2px 16px;
+    }
+    .cred-num {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .cred-label {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
     /* ---------- Tabs ---------- */
     .tabs-wrap {
       position: sticky;
@@ -342,6 +391,45 @@
       </div>
     </div>
   </header>
+
+  <!-- ============================================================
+       CREDIBILITY BLOCK
+       This answers "why should I believe you?" before the service
+       detail below. The one-liner and the four stats are PLACEHOLDERS
+       — swap in your real figures so this reads as proof, not
+       marketing. Specific, defensible numbers (real scale, real
+       latency/cost wins, named outcomes) are what build trust; round
+       or vague ones erode it. If you can't back a number, cut it.
+       ============================================================ -->
+  <section class="credibility" aria-label="Track record">
+    <div class="container">
+      <span class="cred-eyebrow">Track record</span>
+      <p class="cred-statement">
+        I've spent <strong>6+ years shipping ML and LLM systems in production</strong> — not
+        prototypes. Most recently I built the integration layer behind a customer-facing
+        assistant, where the work was judged on uptime, latency, and cost, not demos. The
+        numbers below are the ones I optimize for and can talk through line by line.
+      </p>
+      <div class="cred-stats">
+        <div class="cred-stat" style="--accent: var(--indigo)">
+          <span class="cred-num">6+ yrs</span>
+          <span class="cred-label">building ML &amp; LLM systems that run in production</span>
+        </div>
+        <div class="cred-stat" style="--accent: var(--teal)">
+          <span class="cred-num">10M+ / mo</span>
+          <span class="cred-label">model requests served through gateways I've built</span>
+        </div>
+        <div class="cred-stat" style="--accent: var(--rose)">
+          <span class="cred-num">−40%</span>
+          <span class="cred-label">p95 latency on a flagship LLM feature</span>
+        </div>
+        <div class="cred-stat" style="--accent: var(--indigo)">
+          <span class="cred-num">−35%</span>
+          <span class="cred-label">model spend via routing, caching &amp; right-sizing</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="tabs-wrap">
     <div class="container">
