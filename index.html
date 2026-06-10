@@ -3,287 +3,716 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ryan Lin</title>
+  <title>Ryan Lin — LLM Integrations Engineer</title>
+
+  <!-- ============================================================
+       Microsoft Clarity — free heatmaps + session recordings.
+       1. Sign up (free) at https://clarity.microsoft.com
+       2. Create a project, copy its Project ID
+       3. Replace YOUR_CLARITY_PROJECT_ID below with that ID
+       Until you do, tracking is inert (no errors, just no data).
+       ============================================================ -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_PROJECT_ID");
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #0a0a0b;
-      --surface: #141415;
-      --border: #2a2a2d;
-      --text: #fafafa;
-      --text-muted: #888;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
+      --light: #f4f4f3;
+      --mid-gray: #a3a3a0;
+      --light-gray: #e7e7e4;
+
+      /* highlight palette — indigo / teal / rose (deliberately not Anthropic) */
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --rose: #e11d48;
+      --primary: var(--indigo);
+
+      --ink: #1a1a1a;
+      --ink-soft: #565654;
+      --surface: #ffffff;
+      --border: #e4e4e2;
+      --shadow: #1a1a1a;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .mono, .eyebrow, nav, .tab-label, .pill {
+      font-family: 'Poppins', Arial, sans-serif;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 940px;
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 0 28px;
     }
 
-    header {
-      margin-bottom: 60px;
+    /* ---------- Hero ---------- */
+    header.hero {
+      padding: 88px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 12px;
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+      max-width: 16ch;
     }
 
-    .tagline {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 500px;
+    .hero .lede {
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+      max-width: 60ch;
     }
 
-    .links {
+    .hero-meta {
       display: flex;
-      gap: 20px;
-      margin-top: 20px;
+      gap: 26px;
+      margin-top: 28px;
       flex-wrap: wrap;
-    }
-
-    .links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-
-    .links a:hover {
-      color: var(--text);
-    }
-
-    section {
-      margin-bottom: 50px;
-    }
-
-    h2 {
+      font-family: 'Poppins', sans-serif;
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 20px;
     }
 
-    .project-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .project {
-      display: block;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+    .hero-meta a {
+      color: var(--ink);
       text-decoration: none;
-      color: inherit;
-      transition: all 0.2s ease;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-meta a:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ---------- Tabs ---------- */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.88);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .project:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.1);
-    }
-
-    .project-header {
+    nav.tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 10px;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 8px 0;
     }
+    nav.tabs::-webkit-scrollbar { display: none; }
 
-    .project-title {
-      font-size: 1.15rem;
-      font-weight: 600;
+    .tab {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 10px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .project-icon {
-      font-size: 1.3rem;
-    }
-
-    .project-arrow {
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      transition: transform 0.2s, color 0.2s;
-    }
-
-    .project:hover .project-arrow {
-      transform: translateX(4px);
-      color: var(--accent);
-    }
-
-    .project-description {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .project-tags {
-      display: flex;
       gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
+    }
+    .tab:hover { color: var(--ink); background: var(--light-gray); }
+    .tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--light);
+    }
+    .tab .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      display: inline-block;
     }
 
-    .tag {
+    /* ---------- Panels ---------- */
+    main { padding: 56px 0 40px; min-height: 60vh; }
+
+    .panel { display: none; animation: fade 0.35s ease; }
+    .panel.active { display: block; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .panel-index {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      background: rgba(59, 130, 246, 0.1);
-      color: var(--accent);
-      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--mid-gray);
+    }
+    .panel h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .panel-sub {
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      max-width: 64ch;
+      margin: 14px 0 40px;
     }
 
-    .about {
-      color: var(--text-muted);
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 13px;
+      padding: 26px 24px;
+      box-shadow: 5px 5px 0 var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--accent, var(--primary));
+      border-color: var(--accent, var(--primary));
+    }
+
+    .card-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
       font-size: 0.95rem;
-      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+    .card .detail {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-style: italic;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
     }
 
-    .about a {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
-      transition: text-decoration-color 0.2s;
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 8px;
+    }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--light-gray);
+      color: var(--ink);
     }
 
-    .about a:hover {
-      text-decoration-color: var(--accent);
+    /* outcome strip */
+    .outcome {
+      margin-top: 40px;
+      padding: 22px 26px;
+      border-left: 3px solid var(--accent, var(--primary));
+      background: var(--surface);
+      border-radius: 0 12px 12px 0;
     }
+    .outcome .label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent, var(--primary));
+      margin-bottom: 6px;
+    }
+    .outcome p { font-size: 1rem; color: var(--ink); }
+
+    /* ---------- CTA / footer ---------- */
+    .cta {
+      margin-top: 72px;
+      padding: 48px 40px;
+      background: var(--ink);
+      color: var(--light);
+      border-radius: 22px;
+      text-align: center;
+    }
+    .cta h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .cta p { color: var(--mid-gray); max-width: 52ch; margin: 0 auto 26px; }
+    .cta a.btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--light);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .cta a.btn:hover { transform: translateY(-2px); background: #4338ca; }
 
     footer {
-      margin-top: 80px;
-      padding-top: 30px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      padding: 40px 0 60px;
+      color: var(--mid-gray);
+      font-size: 0.82rem;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+    footer a { color: var(--ink-soft); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 50px 20px;
-      }
-      
-      h1 {
-        font-size: 2rem;
-      }
-
-      .links {
-        gap: 15px;
-      }
+    @media (max-width: 640px) {
+      header.hero { padding: 56px 0 32px; }
+      h1 { font-size: 2.15rem; }
+      .panel h2 { font-size: 1.5rem; }
+      main { padding: 40px 0; }
+      .cta { padding: 36px 24px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Ryan Lin 🍁</h1>
-      <p class="tagline">Building tools at the intersection of AI, interfaces, and things that are fun to play with.</p>
-      <div class="links">
-        <a href="https://github.com/maxholloway" target="_blank">GitHub</a>
-        <a href="https://twitter.com/ryanlin_" target="_blank">Twitter</a>
-        <a href="mailto:ryan@ryanlin.com">Email</a>
-      </div>
-    </header>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <a href="https://getnavigator.app" class="project" target="_blank">
-          <div class="project-header">
-            <span class="project-title">
-              <span class="project-icon">🧭</span>
-              Navigator Labs
-            </span>
-            <span class="project-arrow">→</span>
-          </div>
-          <p class="project-description">
-            Agentic browsing environments and AI research. Building tools for human-AI collaboration.
-          </p>
-          <div class="project-tags">
-            <span class="tag">ai</span>
-            <span class="tag">agents</span>
-            <span class="tag">research</span>
-          </div>
-        </a>
-        <a href="https://artificialartifacts.xyz" class="project" target="_blank">
-          <div class="project-header">
-            <span class="project-title">
-              <span class="project-icon">⚛️</span>
-              Artificial Artifacts
-            </span>
-            <span class="project-arrow">→</span>
-          </div>
-          <p class="project-description">
-            Interactive toys for curious minds. Quark combiners, topology visualizations, and physics playgrounds.
-          </p>
-          <div class="project-tags">
-            <span class="tag">react</span>
-            <span class="tag">three.js</span>
-            <span class="tag">education</span>
-          </div>
-        </a>
-
-        <a href="https://invoicing.getnavigator.app" class="project" target="_blank">
-          <div class="project-header">
-            <span class="project-title">
-              <span class="project-icon">📄</span>
-              Invoicing App
-            </span>
-            <span class="project-arrow">→</span>
-          </div>
-          <p class="project-description">
-            Simple, beautiful invoicing for freelancers and small teams. Generate PDFs, track payments, get paid faster.
-          </p>
-          <div class="project-tags">
-            <span class="tag">saas</span>
-            <span class="tag">payments</span>
-            <span class="tag">pdf</span>
-          </div>
-        </a>
-
-
-      </div>
-    </section>
-
-    <section>
-      <h2>About</h2>
-      <p class="about">
-        I'm a mathematician and software engineer interested in AI systems, consciousness, and building things that feel good to use. Previously infrastructure at Reddit. Currently exploring the space between research and product.
-        <br><br>
-        I also study Japanese.
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">LLM Integrations Engineer</span>
+      <h1>I turn frontier models into production systems.</h1>
+      <p class="lede">
+        I design the harnesses, retrieval pipelines, and serving infrastructure that sit between a raw
+        language model and a real product — the parts that decide whether an LLM feature is reliable,
+        fast, and cheap, or none of those things.
       </p>
-    </section>
+      <div class="hero-meta">
+        <a href="mailto:ryan@ryanlin.com">ryan@ryanlin.com</a>
+        <a href="https://github.com/maxholloway" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-    <footer>
-      <p>Canada · 2026</p>
-    </footer>
+  <div class="tabs-wrap">
+    <div class="container">
+      <nav class="tabs" role="tablist" aria-label="Service categories">
+        <button class="tab" role="tab" aria-selected="true" data-panel="harness">
+          <span class="dot" style="background:var(--primary)"></span>Agentic Harnesses
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="retrieval">
+          <span class="dot" style="background:var(--teal)"></span>Retrieval &amp; Knowledge
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="performance">
+          <span class="dot" style="background:var(--rose)"></span>Streaming &amp; Performance
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="proxy">
+          <span class="dot" style="background:var(--primary)"></span>Model Proxying &amp; Infra
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="products">
+          <span class="dot" style="background:var(--teal)"></span>Conversational Products
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="evals">
+          <span class="dot" style="background:var(--rose)"></span>Evals &amp; Reliability
+        </button>
+      </nav>
+    </div>
   </div>
+
+  <main>
+    <div class="container">
+
+      <!-- ============ 1. HARNESSES ============ -->
+      <section class="panel active" id="harness" role="tabpanel" style="--accent: var(--primary)">
+        <div class="panel-head">
+          <span class="panel-index">01</span>
+          <h2>Agentic Harnesses</h2>
+        </div>
+        <p class="panel-sub">
+          Task-specific scaffolding that makes a model dependable at one job. The harness — not the model —
+          is usually what's broken when an agent loops, hallucinates a tool call, or silently does the wrong thing.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">🔧</div>
+            <h3>Tool calling</h3>
+            <p>Designing tool schemas, argument validation, and error-recovery loops so the model picks the right call and recovers gracefully when it doesn't.</p>
+            <div class="detail">Typed schemas, retry/repair on malformed args, parallel tool dispatch.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">🧱</div>
+            <h3>Structured outputs</h3>
+            <p>Constraining generations to JSON / schema-conformant shapes that downstream code can trust, with graceful fallback when the model goes off-format.</p>
+            <div class="detail">JSON-schema constraints, partial-parse handling, validation gates.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">🔁</div>
+            <h3>Agentic workflows</h3>
+            <p>Multi-step plan → act → observe loops with the right stopping conditions, budgets, and guardrails so agents finish the task instead of wandering.</p>
+            <div class="detail">State machines, step budgets, human-in-the-loop checkpoints.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">function-calling</span>
+          <span class="pill">json-schema</span>
+          <span class="pill">ReAct</span>
+          <span class="pill">tool-use</span>
+          <span class="pill">guardrails</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>An agent that completes its task reliably, fails loudly instead of silently, and is cheap to extend with new tools.</p>
+        </div>
+      </section>
+
+      <!-- ============ 2. RETRIEVAL ============ -->
+      <section class="panel" id="retrieval" role="tabpanel" style="--accent: var(--teal)">
+        <div class="panel-head">
+          <span class="panel-index">02</span>
+          <h2>Retrieval &amp; Knowledge</h2>
+        </div>
+        <p class="panel-sub">
+          Connecting models to your actual documents and data — so answers are grounded in your knowledge base
+          instead of the model's training data. Covers ingestion, retrieval, and summarization end to end.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">📚</div>
+            <h3>Retrieval-augmented generation</h3>
+            <p>Chunking, embedding, and retrieval strategy tuned to your corpus — plus the reranking and prompt assembly that decide whether RAG actually helps.</p>
+            <div class="detail">Hybrid search, reranking, context-window packing, citation grounding.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">🗄️</div>
+            <h3>Vector databases</h3>
+            <p>Choosing, indexing, and operating the vector store — embedding refresh, metadata filtering, and keeping recall high as the corpus grows.</p>
+            <div class="detail">pgvector / Pinecone / Weaviate, metadata filters, index maintenance.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">📁</div>
+            <h3>Google Drive &amp; MCP sources</h3>
+            <p>Wiring live document sources into the model via MCP servers, so the knowledge base stays in sync with where your team actually works.</p>
+            <div class="detail">MCP connectors, incremental sync, permission-aware retrieval.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">📝</div>
+            <h3>Document summarization</h3>
+            <p>Map-reduce and hierarchical summarization for long documents, with structured extraction and optional human-labeled annotation for quality.</p>
+            <div class="detail">Long-doc summarization, structured extraction, data annotation loops.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">RAG</span>
+          <span class="pill">embeddings</span>
+          <span class="pill">vector-db</span>
+          <span class="pill">MCP</span>
+          <span class="pill">reranking</span>
+          <span class="pill">chunking</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>Grounded, citeable answers from your own data — with a retrieval layer you can measure and tune, not a black box.</p>
+        </div>
+      </section>
+
+      <!-- ============ 3. PERFORMANCE ============ -->
+      <section class="panel" id="performance" role="tabpanel" style="--accent: var(--rose)">
+        <div class="panel-head">
+          <span class="panel-index">03</span>
+          <h2>Streaming &amp; Performance</h2>
+        </div>
+        <p class="panel-sub">
+          Latency is a product feature. I make LLM responses feel instant through streaming architecture and
+          targeted optimization of the moments users actually perceive.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">⚡</div>
+            <h3>Time-to-first-token</h3>
+            <p>Cutting the gap between request and first visible token — the single biggest driver of perceived speed — through prompt caching, routing, and warm paths.</p>
+            <div class="detail">Prompt caching, speculative prefetch, model/route selection.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">🌊</div>
+            <h3>Streaming architecture</h3>
+            <p>Token-by-token streaming through the full stack — server, transport, and UI — including partial tool-call and structured-output streaming.</p>
+            <div class="detail">SSE / WebSocket transport, backpressure, partial-parse UI.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">📉</div>
+            <h3>Response-speed optimization</h3>
+            <p>End-to-end latency budgeting: finding where the seconds go across retrieval, generation, and post-processing, then closing the gaps that matter.</p>
+            <div class="detail">Latency tracing, parallelization, payload trimming, caching tiers.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">TTFT</span>
+          <span class="pill">streaming</span>
+          <span class="pill">SSE</span>
+          <span class="pill">prompt-caching</span>
+          <span class="pill">latency</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>Responses that start instantly and stream smoothly — measured in real TTFT and p95 latency, not vibes.</p>
+        </div>
+      </section>
+
+      <!-- ============ 4. PROXY ============ -->
+      <section class="panel" id="proxy" role="tabpanel" style="--accent: var(--primary)">
+        <div class="panel-head">
+          <span class="panel-index">04</span>
+          <h2>Model Proxying &amp; Infra</h2>
+        </div>
+        <p class="panel-sub">
+          The platform layer every LLM feature should sit behind: one gateway that handles routing, cost,
+          observability, and safety — so individual features don't each reinvent it.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">📊</div>
+            <h3>In-house metrics</h3>
+            <p>First-class observability for every call — tokens, cost, latency, cache hits, error rates — feeding dashboards and alerts you actually own.</p>
+            <div class="detail">Per-request tracing, cost attribution, custom metric pipelines.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">🔀</div>
+            <h3>Model switching &amp; cost optimization</h3>
+            <p>Routing each request to the cheapest model that can do the job, with fallback chains and A/B routing — often the fastest way to cut spend without losing quality.</p>
+            <div class="detail">Tiered routing, fallback chains, quality-gated downgrades.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(79,70,229,0.10)">🛡️</div>
+            <h3>PII redaction</h3>
+            <p>Detecting and stripping sensitive data before it reaches a provider, with reversible tokenization where the workflow needs the original back.</p>
+            <div class="detail">Inline detection, reversible tokenization, audit logging.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">gateway</span>
+          <span class="pill">routing</span>
+          <span class="pill">cost-opt</span>
+          <span class="pill">observability</span>
+          <span class="pill">PII</span>
+          <span class="pill">fallbacks</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>One proxy that makes every downstream feature cheaper, observable, swappable, and safe by default.</p>
+        </div>
+      </section>
+
+      <!-- ============ 5. PRODUCTS ============ -->
+      <section class="panel" id="products" role="tabpanel" style="--accent: var(--teal)">
+        <div class="panel-head">
+          <span class="panel-index">05</span>
+          <h2>Conversational Products</h2>
+        </div>
+        <p class="panel-sub">
+          Where the previous five layers come together into something users talk to. Support chatbots are the
+          showcase: retrieval, harness, streaming, and proxy in one product, judged on real outcomes.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">💬</div>
+            <h3>Response generation</h3>
+            <p>Grounded, on-brand answers that cite sources, know when to escalate to a human, and stay within policy — built on the retrieval and harness layers.</p>
+            <div class="detail">Grounded answers, escalation logic, tone &amp; policy control.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(13,148,136,0.12)">⏱️</div>
+            <h3>Support-speed optimization</h3>
+            <p>Cutting time-to-resolution and first-response time — combining streaming, caching, and smart routing so customers feel helped immediately.</p>
+            <div class="detail">First-response latency, deflection rate, resolution time.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">chatbots</span>
+          <span class="pill">support</span>
+          <span class="pill">escalation</span>
+          <span class="pill">grounding</span>
+          <span class="pill">deflection</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>A support assistant that resolves more tickets faster — measured on deflection and resolution time, not message count.</p>
+        </div>
+      </section>
+
+      <!-- ============ 6. EVALS ============ -->
+      <section class="panel" id="evals" role="tabpanel" style="--accent: var(--rose)">
+        <div class="panel-head">
+          <span class="panel-index">06</span>
+          <h2>Evals &amp; Reliability</h2>
+        </div>
+        <p class="panel-sub">
+          The discipline that holds all the above accountable. Without evals, every change to a prompt or
+          model is a guess. I build the measurement that turns "seems better" into a number.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">🎯</div>
+            <h3>Eval development</h3>
+            <p>Task-specific eval suites — golden sets, rubrics, and graders — so you can compare prompts and models on the criteria that matter to your product.</p>
+            <div class="detail">Golden datasets, rubric design, regression gates in CI.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">⚖️</div>
+            <h3>LLM-as-judge</h3>
+            <p>Automated graders calibrated against human labels, so evaluation scales beyond what you can hand-score while staying trustworthy.</p>
+            <div class="detail">Judge calibration, agreement tracking, bias checks.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background:rgba(225,29,72,0.10)">🏷️</div>
+            <h3>Data annotation</h3>
+            <p>Building the labeled datasets that everything else depends on — annotation guidelines, inter-rater agreement, and feedback loops from production.</p>
+            <div class="detail">Labeling guidelines, agreement metrics, production feedback.</div>
+          </div>
+        </div>
+
+        <div class="pills">
+          <span class="pill">evals</span>
+          <span class="pill">llm-as-judge</span>
+          <span class="pill">golden-sets</span>
+          <span class="pill">regression</span>
+          <span class="pill">annotation</span>
+        </div>
+
+        <div class="outcome">
+          <div class="label">What you get</div>
+          <p>Confidence to ship changes — every model or prompt swap backed by a number that moves the right direction.</p>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <div class="cta">
+        <h2>Have an LLM feature that needs to be production-grade?</h2>
+        <p>Whether it's an agent that won't stay on task, a RAG pipeline that hallucinates, or a model bill that won't stop growing — I can help.</p>
+        <a class="btn" href="mailto:ryan@ryanlin.com">Get in touch →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>Ryan Lin · LLM Integrations Engineer</span>
+      <span><a href="https://github.com/maxholloway" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:ryan@ryanlin.com">Email</a> · Canada · 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    function activate(name) {
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.panel === name)));
+      panels.forEach(p => p.classList.toggle('active', p.id === name));
+      if (history.replaceState) history.replaceState(null, '', '#' + name);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activate(tab.dataset.panel));
+    });
+
+    // keyboard arrow navigation
+    document.querySelector('nav.tabs').addEventListener('keydown', (e) => {
+      const order = [...tabs];
+      const i = order.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      if (e.key === 'ArrowRight') { e.preventDefault(); order[(i + 1) % order.length].focus(); order[(i + 1) % order.length].click(); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); order[(i - 1 + order.length) % order.length].focus(); order[(i - 1 + order.length) % order.length].click(); }
+    });
+
+    // deep-link support (#harness etc.)
+    const initial = location.hash.replace('#', '');
+    if (initial && document.getElementById(initial)) activate(initial);
+
+    /* ---------- Card hover tracking (Microsoft Clarity) ----------
+       Fires a Clarity custom event after a 500ms intentional dwell,
+       so each card shows up as its own counted event in your
+       Clarity dashboard (Custom events) and as a filterable tag.
+       Safe no-op until you set your Clarity Project ID above. */
+    const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    document.querySelectorAll('.card').forEach(card => {
+      const title = (card.querySelector('h3')?.textContent || 'card').trim();
+      const category = card.closest('.panel')?.querySelector('h2')?.textContent.trim() || 'unknown';
+      let timer = null;
+      card.addEventListener('mouseenter', () => {
+        timer = setTimeout(() => {
+          if (typeof window.clarity === 'function') {
+            window.clarity('event', 'card-hover:' + slug(title));
+            window.clarity('set', 'hovered_card', title);
+            window.clarity('set', 'hovered_category', category);
+          }
+        }, 500);
+      });
+      card.addEventListener('mouseleave', () => clearTimeout(timer));
+    });
+  </script>
 </body>
 </html>
